@@ -31,3 +31,5 @@ docker run -d --name=dante -p 1080:1080 -v /opt/dante:/etc/dante -v /opt/dante/l
 ### add user
 docker exec -it dante adduser user1  
 docker exec -it dante adduser user2
+### test
+curl --proxy socks5h://ip:1080 --proxy-user user1:password1 https://ifconfig.co
