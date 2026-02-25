@@ -5,7 +5,6 @@ sudo nano /opt/dante/danted.conf
 ```
 errorlog: /var/log/dante/error.log
 logoutput: /var/log/dante/output.log
-method: username
 user.privileged: root
 user.unprivileged: nobody
 
@@ -14,6 +13,10 @@ internal: 0.0.0.0 port=1080
 
 # The proxying network interface or address.
 external: eth0
+
+#authentication methods
+clientmethod: none
+socksmethod: username
 
 client pass {
     from: 0.0.0.0/0 to: 0.0.0.0/0
@@ -27,7 +30,7 @@ socks pass {
 }
 ```
 ### install
-docker run -d --name=dante -p 1080:1080 -v /opt/dante:/etc/dante -v /opt/dante/log:/var/log/dante --network bridge --restart unless-stopped n00b1k/dante:1.0.2
+docker run -d --name=dante -p 1080:1080 -v /opt/dante:/etc/dante -v /opt/dante/log:/var/log/dante --network bridge --restart unless-stopped n00b1k/dante:1.0.3
 ### add user
 docker exec -it dante adduser user1  
 docker exec -it dante adduser user2
